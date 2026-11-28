@@ -29,3 +29,7 @@ mkdir -p ~/.claude/agents/product && cp product-orchestra/agents/*.md ~/.claude/
 Then in Claude Code type `/product-lead`, or say "build me a tracker app for …".
 
 New apps go to the folder the files call `<your-projects-folder>`. Change it to wherever you keep projects.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
