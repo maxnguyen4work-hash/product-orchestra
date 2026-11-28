@@ -21,7 +21,7 @@ agents/                prior-art-scout, qa-reviewer, solution-architect, ux-desi
 ## Install
 
 ```bash
-git clone https://github.com/<you>/product-orchestra
+git clone https://github.com/maxnguyen4work-hash/product-orchestra
 cp -r product-orchestra/skills/product-lead ~/.claude/skills/
 mkdir -p ~/.claude/agents/product && cp product-orchestra/agents/*.md ~/.claude/agents/product/
 ```
