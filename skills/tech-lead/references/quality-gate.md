@@ -1,6 +1,6 @@
 # Quality Gate — score the QA report, fix or ship
 
-Loaded by the PL at Step 9, for every QA REPORT the qa-reviewer returns.
+Loaded by the TL at the end of BUILD (and in AUDIT), for every QA REPORT the qa-reviewer returns.
 
 ---
 
@@ -21,15 +21,15 @@ count toward the 3-round limit).
 
 | State | Action |
 |---|---|
-| 0 Blocker, 0 Major | **Pass** → Gate 3 |
-| Majors only, user may accept | Ask user: fix now or ship as known issue |
+| 0 Blocker, 0 Major | **Pass** → Engineering Report → back to PL for Gate 3 |
+| Majors only, user may accept | Hand the question to the PL (it asks Max): fix now or ship as a known issue |
 | Any Blocker | **Fix** → re-send to same reviewer (SendMessage) with what changed |
 
 ## 4. Fix round rules
 
 - Fix highest severity first; one commit per finding: `fix(QA-<id>): <what>`.
 - Re-run the affected acceptance tests yourself before re-sending.
-- Max 3 rounds per finding. Then ask the user: accept, cut the feature, or extend.
+- Max 3 rounds per finding. Then hand back to the PL to ask Max: accept, cut the feature, or extend.
 
 ## 5. Log
 

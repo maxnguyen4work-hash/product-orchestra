@@ -95,6 +95,26 @@ Test: every changed line traces back to the slice's acceptance test.
 - Never loop the same fix > 3 times; re-diagnose (use `engineering:debug`).
 - Never fabricate a source, number, library, or API.
 
+## 9. Engineering principles: token cost and scalability (Tech Lead's team)
+
+**Token cost**, meaning cheap for an AI to build *and* to change later:
+- Choose the most mainstream stack that fits (§5) over a clever one. Claude writes it with fewer retries.
+- One feature, one place. A change to feature X should touch ≤ 3 files. Shared code goes in one module, never copy-pasted.
+- Small, named files (aim for < 300 lines). Names say what is inside, so a future edit finds it with one grep.
+- No new dependency unless it replaces > 50 lines of your own code and is well maintained (a release in the last 12 months). Record why in the ADR.
+- Delete dead code you created. Don't leave commented-out blocks.
+- Every module gets a 1–3 line header comment saying what it owns. This lets later sessions skip reading the body.
+
+**Scalability and adaptability**, meaning ready for change without building for it:
+- Separate the layers: data access, logic and UI aren't mixed in one function.
+- Config (IDs, URLs, limits, labels that may change) lives in one config file or Script Properties, never inline.
+- The data model can grow: add fields without breaking old rows, record a schema version, and write migrations as scripts.
+- Tests guard each Must's behaviour, so a new feature that breaks an old one fails loudly.
+- Check the roadmap (Should + Won't-v1): each item must be addable by *adding* a module or field, not rewriting one. If not, fix the structure now, but don't build the feature (§6 YAGNI still holds).
+- Performance budget for web UI: first screen interactive < 2 s on mid-range mobile, no request waterfalls, lists > 100 items paginated or virtualised.
+
+**Severity for §9 findings:** a structure that forces a rewrite for a roadmap item = Major. Duplicated logic in 3+ places = Major. A dependency or file-size breach = Minor.
+
 ## 8. Final checklist (before Gate 3)
 
 - [ ] All Must items pass their acceptance tests (proof attached)

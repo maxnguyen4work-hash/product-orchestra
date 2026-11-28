@@ -1,6 +1,6 @@
 # Build Loop — one slice at a time
 
-Loaded by the PL at Step 8.
+Loaded by the TL in BUILD mode (and for fixes after an AUDIT).
 
 ---
 
@@ -19,8 +19,15 @@ Loaded by the PL at Step 8.
    - CLI/script: run with real-shaped fake input.
 6. **Verify** visually for UI: screenshot at desktop and 375px (browser preview, or a
    `webapp-testing` Playwright script so the check is repeatable).
-7. **Commit**: `S<n>: <what the user can now do>`.
-8. Update `product.md`, one status line to the user.
+7. **Commit**: `S<n>: <what Max can now do>`.
+8. **Review** (see §1b): send the diff to `code-optimizer`; fix Must-fix items, re-run tests, amend.
+9. Update `product.md`, one status line to Max.
+
+## 1b. Per-slice review
+
+- `code-optimizer` on every slice diff (skip for a pure copy or style change). Must-fix → fix now; Should-fix → fix if under 15 min, else log it in `product.md` Decisions.
+- `scalability-reviewer` after S2 and on the final build (Product tier: every slice). A Must-fix that needs a blueprint change → hand back to the PL.
+- Re-send to the same reviewer with SendMessage after fixes; max 3 rounds per finding.
 
 ## 2. When it breaks
 
@@ -28,17 +35,16 @@ Loaded by the PL at Step 8.
 - 2nd failure on the same issue: add logging, reproduce in isolation, form one
   hypothesis at a time.
 - 3rd: stop. Load `engineering:debug`, write down what you've ruled out, and consider
-  whether the blueprint is wrong. Tell the user if the plan needs to change.
+  whether the blueprint is wrong. Tell Max if the plan needs to change.
 
 ## 3. Parallel builders (optional)
 
 Only for slices marked `∥` (disjoint files, no shared state change) and only after S1
-exists. Dispatch `general-purpose` agents with `isolation: "worktree"`, each with:
-the PRD, blueprint, the one slice, its acceptance test, and the rulebook path. They
-must return: files changed, test output, and anything they couldn't do. You review
+exists. Dispatch `slice-builder` agents with `isolation: "worktree"` (max 3 in flight), each
+with the TL packet: PRD, blueprint, the one slice, its acceptance test, the rulebook path. You review
 each diff and merge it — never merge unread.
 
-## 4. Keep the user in the loop
+## 4. Keep Max in the loop
 
 - After S1 (walking skeleton): show it running — this is the cheapest moment to
   change direction.

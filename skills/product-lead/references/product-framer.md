@@ -53,7 +53,7 @@ data on mobile"). Say how the first slice tests it.
 |---|---|---|
 | prior-art-scout | Existing tools/templates/libs for job #1; build-vs-adopt | <auto-add rule hit> |
 | ux-designer | Flows + screens for jobs 1–3, states, copy | <rule> |
-| solution-architect | Stack, data model, file map, integrations, risks | <rule> |
+| tech-lead (CONSULT) | 2–3 build options scored on tokens · UX · robustness · scalability → Tech Brief | always for MVP/Product |
 
 Drop rows that no auto-add rule triggers. Quick tools usually need none.
 
